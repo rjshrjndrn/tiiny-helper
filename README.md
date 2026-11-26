@@ -41,7 +41,8 @@ tiiny download <model_id>
 tiiny ls -d                        # verify on disk (do not trust exit code, see below)
 script -q /dev/null tiiny load <model_id>   # load needs a TTY
 tiiny ls -l                        # verify loaded
-tiiny run -m <name> -p "hello"     # smoke test; -f <file> for image/document input
+tiiny run -m <model_id> -p "hello" # smoke test (chat models); -f <file> for images
+tiiny run ocr -m <model_id> -f scan.png   # non-chat: ocr|asr|embed|image|rerank|tts
 ```
 
 ## Hugging Face import path
@@ -100,6 +101,8 @@ add Qwen3.6-35B-A3B fine-tunes.
 |---|---|
 | `tiiny load` hangs or errors without a terminal | Needs a TTY. Wrap: `script -q /dev/null tiiny load <id>` |
 | `tiiny download` exits non-zero with "deadlock" | Community: download may still have succeeded. Check `tiiny ls -d` |
+| `tiiny run` says "Selected model not loaded" but it is | `-m` needs the model ID (`PaddlePaddle/PP-OCRv6-Medium`), not the display name |
+| `400 ... does not support chat` | Non-chat model: use `tiiny run <type>` (ocr, asr, embed, image, rerank, tts) |
 | Load fails, not enough memory | `tiiny top`, then `tiiny unload <id>` (or `--all`) |
 | Retry of a failed import fails oddly | Community: failed imports leave files under the repo name. Retry with a different name |
 | Import fails after passing the check | Community: converter rejects F16 when base is BF16, text-only configs, single weight files > ~10 GB |

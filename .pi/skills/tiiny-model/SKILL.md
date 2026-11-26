@@ -34,5 +34,8 @@ import error codes and troubleshooting. Do not duplicate facts here.
 5. Memory: `tiiny top`. If used % + model NPU Usage % > 100, ask which model to
    `tiiny unload`.
 6. Load: ask, then `script -q /dev/null tiiny load <model_id> -y`. Verify `tiiny ls -l`.
-7. Smoke test: `tiiny run -m <name> -p "<prompt>"` (add `-f <file>` for image or
-   document models). Report the output.
+7. Smoke test with the model ID (not display name) in `-m`:
+   - Chat models: `tiiny run -m <model_id> -p "<prompt>"` (`-f <file>` for images).
+   - Other types use a subcommand: `tiiny run ocr|asr|embed|image|rerank|tts`,
+     e.g. `tiiny run ocr -m <model_id> -f <image>`.
+   Use known input and compare the output. Report the result.
